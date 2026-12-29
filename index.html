@@ -44,11 +44,12 @@ nav a.destaque{border:1px solid var(--luz);color:var(--luz)}
 .botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:0;border-radius:6px;background:var(--luz);color:var(--tinta);font:700 17px 'Karla',system-ui,sans-serif;text-decoration:none;cursor:pointer}
 
 .palco{background:radial-gradient(ellipse 90% 620px at 30% -80px,rgba(255,196,92,.30),rgba(255,160,70,.08) 55%,transparent 75%)}
-.hero{display:flex;flex-wrap:wrap;gap:32px 56px;align-items:flex-start;max-width:1120px;margin:0 auto;padding:20px 20px clamp(48px,7vw,88px)}
+.hero{display:flex;flex-wrap:wrap;gap:32px 56px;align-items:center;max-width:1120px;margin:0 auto;padding:20px 20px clamp(48px,7vw,88px)}
 .chamada{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
 .chamada p{font-size:19px;color:var(--suave);max-width:40ch}
-@media (min-width:860px){.chamada{position:sticky;top:48px;padding-top:32px}}
-.demo{flex:1.2 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
+video{flex:1.4 1 420px;display:block;min-width:0;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--borda);border-radius:10px;background:var(--vinho2);box-shadow:0 30px 60px -30px rgba(255,170,80,.45)}
+@media (max-width:520px){video{flex-basis:100%}}
+.coluna{display:flex;flex-direction:column;gap:16px}
 
 form,.campos{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0}
 fieldset{flex:1 1 100%;min-width:0;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -122,9 +123,19 @@ input{width:100%;min-width:0;min-height:48px;padding:8px 12px;border:1px solid #
 <a class="botao" href="#proposta">Montar uma proposta</a>
 </div>
 
-<div class="demo" id="proposta">
+<video controls playsinline preload="none" poster="video.jpg" width="1280" height="720" aria-label="Vídeo de apresentação: o cachê combinado por escrito">
+<source src="video.mp4" type="video/mp4">
+</video>
+</section>
+</div>
+
+<section id="proposta">
+<div class="wrap pilha">
+<div>
 <h2>Proposta do show</h2>
-<p class="suave nota">Os valores são de exemplo. Nada do que você digitar é enviado ou salvo.</p>
+<p class="suave">Os valores são de exemplo. Nada do que você digitar é enviado ou salvo.</p>
+</div>
+<div class="duas">
 <form id="fProp" autocomplete="off">
 <fieldset>
 <legend>Formação (2 horas)</legend>
@@ -147,6 +158,7 @@ input{width:100%;min-width:0;min-height:48px;padding:8px 12px;border:1px solid #
 <label style="flex:1 1 100%">Local<input type="text" id="local" value="Bar Exemplo, Centro" maxlength="80"></label>
 </form>
 
+<div class="coluna">
 <div class="ingresso">
 <h3>Proposta de show</h3>
 <p class="quando" id="quando"></p>
@@ -160,8 +172,9 @@ input{width:100%;min-width:0;min-height:48px;padding:8px 12px;border:1px solid #
 <p class="status" id="copiado" role="status"></p>
 <textarea id="texto" readonly hidden aria-label="Texto da proposta"></textarea>
 </div>
-</section>
 </div>
+</div>
+</section>
 
 <section id="dividir" class="faixa">
 <div class="wrap pilha">
