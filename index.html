@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eli Junior: proposta e cachê para músicos</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="description" content="Proposta, agenda e divisão do cachê no celular, para quem vive de tocar.">
+<link rel="canonical" href="https://juniorapeles.github.io/show-fechado/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://juniorapeles.github.io/show-fechado/">
+<meta property="og:title" content="Você toca. O cachê já ficou combinado.">
+<meta property="og:description" content="Proposta, agenda e divisão do cachê no celular, para quem vive de tocar.">
+<meta property="og:image" content="https://juniorapeles.github.io/show-fechado/previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#250914">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Karla:wght@400;600;700&display=swap">
+<style>
+:root{--vinho:#250914;--vinho2:#35101E;--borda:#6B3342;--luz:#FFC45C;--creme:#FBEFE2;--suave:#D9B9B2;--papel:#FBF1DF;--tinta:#2E0C18}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--vinho);color:var(--creme);font:400 17px/1.6 'Karla',system-ui,sans-serif}
+a{color:var(--luz)}
+:focus-visible{outline:3px solid var(--luz);outline-offset:2px}
+h1,h2,h3{margin:0;font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.015em}
+h1{font-size:clamp(48px,13vw,88px);line-height:.98;text-wrap:balance}
+h2{font-size:clamp(36px,8vw,52px);line-height:1.05;text-wrap:balance}
+h3{font-size:28px;line-height:1.15}
+p{margin:0}
+mark{background:none;color:var(--luz);font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(48px,7vw,80px) 20px;min-width:0}
+.faixa{background:var(--vinho2);border-top:1px solid var(--borda);border-bottom:1px solid var(--borda)}
+.suave{color:var(--suave)}
+
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;max-width:1120px;margin:0 auto;padding:12px 20px}
+.marca{font:400 30px 'Bebas Neue',Impact,sans-serif;letter-spacing:.04em}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;color:var(--creme);text-decoration:none;font-weight:600;border-radius:6px}
+nav a.destaque{border:1px solid var(--luz);color:var(--luz)}
+@media (max-width:560px){.menu-link{display:none!important}}
+
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:0;border-radius:6px;background:var(--luz);color:var(--tinta);font:700 17px 'Karla',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+
+.palco{background:radial-gradient(ellipse 90% 620px at 30% -80px,rgba(255,196,92,.30),rgba(255,160,70,.08) 55%,transparent 75%)}
+.hero{display:flex;flex-wrap:wrap;gap:32px 56px;align-items:flex-start;max-width:1120px;margin:0 auto;padding:20px 20px clamp(48px,7vw,88px)}
+.chamada{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.chamada p{font-size:19px;color:var(--suave);max-width:40ch}
+@media (min-width:860px){.chamada{position:sticky;top:48px;padding-top:32px}}
+.demo{flex:1.2 1 320px;min-width:0;display:flex;flex-direction:column;gap:16px}
+
+form,.campos{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0}
+fieldset{flex:1 1 100%;min-width:0;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{padding:0;margin-bottom:6px;font-size:14px;font-weight:700}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:700;min-width:0}
+input{width:100%;min-width:0;min-height:48px;padding:8px 12px;border:1px solid #9A6170;border-radius:6px;background:#1B060E;color:var(--creme);font:400 17px 'Karla',system-ui,sans-serif;color-scheme:dark}
+.opcao{flex:1 1 92px;position:relative}
+.opcao input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opcao span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;padding:8px;border:1px solid #9A6170;border-radius:6px;text-align:center;line-height:1.3;font-size:15px}
+.opcao small{font-weight:400;font-size:14px}
+.opcao input:checked+span{background:var(--luz);border-color:var(--luz);color:var(--tinta)}
+.opcao input:focus-visible+span{outline:3px solid var(--creme);outline-offset:2px}
+.marcar{flex:1 1 180px;flex-direction:row;align-items:center;gap:10px;min-height:48px;padding:0 12px;border:1px solid #9A6170;border-radius:6px;cursor:pointer}
+.marcar input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--luz)}
+.extras{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.passo{display:flex;align-items:center;gap:4px}
+.passo button{width:52px;height:48px;border:1px solid #9A6170;border-radius:6px;background:transparent;color:var(--creme);font:700 22px 'Karla',sans-serif;cursor:pointer}
+.passo button:disabled{opacity:.4;cursor:default}
+.passo output{min-width:40px;text-align:center;font-size:20px}
+
+.ingresso{background:var(--papel);color:var(--tinta);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px -30px rgba(255,170,80,.45);overflow-wrap:anywhere}
+.ingresso h3{font-size:32px}
+.quando{font-size:15px}
+#itens{list-style:none;margin:0;padding:10px 0;border-top:2px dashed #B58A74;border-bottom:2px dashed #B58A74}
+.linha{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.linha b,.linha span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.total{font:400 34px 'Bebas Neue',Impact,sans-serif}
+.nota{font-size:14px}
+.status{min-height:1.6em;font-size:15px;color:var(--luz);font-weight:700}
+#texto{width:100%;min-height:220px;padding:12px;border:1px solid #9A6170;border-radius:6px;background:#1B060E;color:var(--creme);font:400 16px/1.5 'Karla',sans-serif}
+
+.duas{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start}
+.duas>*{flex:1 1 300px;min-width:0}
+.campos label{flex:1 1 130px;justify-content:flex-end}
+.partes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.partes li{border:1px solid #B58A74;border-radius:6px;padding:8px 10px;font-size:14px}
+.partes b{display:block;font:400 26px 'Bebas Neue',Impact,sans-serif;white-space:nowrap}
+
+.servico{display:flex;flex-wrap:wrap;gap:8px 48px;padding:24px 0;border-top:1px solid var(--borda)}
+.servico h3{flex:1 1 240px}
+.servico p{flex:2 1 300px;color:var(--suave)}
+.tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:32px;list-style:none;margin:0;padding:0}
+.tres>*{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tres p{color:var(--suave)}
+.etapa{font:400 22px 'Bebas Neue',Impact,sans-serif;color:var(--luz);letter-spacing:.06em}
+.pilha{display:flex;flex-direction:column;gap:32px}
+.duplas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:32px}
+.duplas h3{margin-bottom:8px}
+.duplas p{color:var(--suave)}
+.contatos{display:flex;flex-wrap:wrap;gap:8px}
+.contatos a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:1px solid var(--borda);border-radius:6px;background:var(--vinho);color:var(--creme);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="palco">
+<header>
+<span class="marca">Eli Junior</span>
+<nav aria-label="Seções">
+<a class="menu-link" href="#servicos">O que resolvo</a>
+<a class="menu-link" href="#dividir">Dividir cachê</a>
+<a class="menu-link" href="#como">Como trabalho</a>
+<a class="destaque" href="#conversa">Conversar</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="chamada">
+<h1>Você toca. O cachê já ficou combinado.</h1>
+<p>Proposta, agenda e divisão do cachê no celular, para quem vive de tocar.</p>
+<a class="botao" href="#proposta">Montar uma proposta</a>
+</div>
+
+<div class="demo" id="proposta">
+<h2>Proposta do show</h2>
+<p class="suave nota">Os valores são de exemplo. Nada do que você digitar é enviado ou salvo.</p>
+<form id="fProp" autocomplete="off">
+<fieldset>
+<legend>Formação (2 horas)</legend>
+<label class="opcao"><input type="radio" name="formacao" value="500" data-nome="Voz e violão"><span>Voz e violão<small>R$ 500</small></span></label>
+<label class="opcao"><input type="radio" name="formacao" value="800" data-nome="Dupla" checked><span>Dupla<small>R$ 800</small></span></label>
+<label class="opcao"><input type="radio" name="formacao" value="1500" data-nome="Banda"><span>Banda<small>R$ 1.500</small></span></label>
+</fieldset>
+<div class="extras">
+<span id="rotuloExtra">Hora extra (+20% cada)</span>
+<span class="passo" role="group" aria-labelledby="rotuloExtra">
+<button type="button" id="menos" aria-label="Tirar uma hora extra">−</button>
+<output id="horas" aria-live="polite">1</output>
+<button type="button" id="mais" aria-label="Somar uma hora extra">+</button>
+</span>
+</div>
+<label class="marcar"><input type="checkbox" id="som" checked> Som próprio (R$ 250)</label>
+<label class="marcar"><input type="checkbox" id="transporte"> Transporte (R$ 100)</label>
+<label style="flex:1 1 150px">Data<input type="date" id="data"></label>
+<label style="flex:1 1 110px">Horário<input type="time" id="hora" value="20:00"></label>
+<label style="flex:1 1 100%">Local<input type="text" id="local" value="Bar Exemplo, Centro" maxlength="80"></label>
+</form>
+
+<div class="ingresso">
+<h3>Proposta de show</h3>
+<p class="quando" id="quando"></p>
+<ul id="itens"></ul>
+<p class="linha total"><span>Total</span><b id="total"></b></p>
+<p class="linha"><span>Sinal (30%)</span><b id="sinal"></b></p>
+<p class="linha"><span>Falta pagar no dia</span><b id="resto"></b></p>
+<p class="nota">Valores de exemplo.</p>
+</div>
+<button type="button" class="botao" id="copiar">Copiar proposta</button>
+<p class="status" id="copiado" role="status"></p>
+<textarea id="texto" readonly hidden aria-label="Texto da proposta"></textarea>
+</div>
+</section>
+</div>
+
+<section id="dividir" class="faixa">
+<div class="wrap pilha">
+<div>
+<h2>Dividir o cachê sem conta de cabeça</h2>
+<p class="suave">Tire os gastos e veja quanto fica para cada um, até o último centavo. Valores de exemplo.</p>
+</div>
+<div class="duas">
+<div class="campos">
+<label>Cachê (R$)<input id="cache" inputmode="decimal" autocomplete="off" value="1200"></label>
+<label>Gastos (R$)<input id="gastos" inputmode="decimal" autocomplete="off" value="150"></label>
+<label>Músicos<input id="musicos" type="number" inputmode="numeric" min="1" max="30" step="1" value="3"></label>
+</div>
+<div class="ingresso" aria-live="polite">
+<p class="linha"><span>Sobra para dividir</span><b id="sobra"></b></p>
+<p class="total" id="cada"></p>
+<ul class="partes" id="partes"></ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="servicos">
+<div class="wrap">
+<h2 style="margin-bottom:28px">O que resolvo</h2>
+<div class="servico">
+<h3>Proposta e combinado</h3>
+<p>Formação, horas, som, transporte e sinal saem num texto só, pronto para mandar. Quem contrata sabe o que está incluído.</p>
+</div>
+<div class="servico">
+<h3>Agenda sem choque de data</h3>
+<p>Antes de dizer sim, você vê se a noite já está ocupada e quem da banda vai.</p>
+</div>
+<div class="servico">
+<h3>Cachê dividido</h3>
+<p>Cachê menos gastos, repartido entre quem tocou. Todo mundo vê a mesma conta.</p>
+</div>
+</div>
+</section>
+
+<section id="como" class="faixa">
+<div class="wrap pilha">
+<h2>Como trabalho</h2>
+<ol class="tres">
+<li><span class="etapa">1ª etapa</span><h3>Conversa</h3><p>Entendo a sua rotina e escolho com você um único problema.</p></li>
+<li><span class="etapa">2ª etapa</span><h3>Teste com dados inventados</h3><p>Você vê funcionando antes de qualquer dado real entrar.</p></li>
+<li><span class="etapa">3ª etapa</span><h3>Uso no dia a dia</h3><p>Combinamos por escrito onde os dados ficam e quem acessa.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="quem">
+<div class="wrap duas">
+<h2 style="flex:1 1 220px">Quem faz</h2>
+<div class="pilha" style="flex:2 1 300px;gap:20px">
+<div style="display:flex;align-items:center;gap:16px">
+<img src="eli.jpg" alt="Foto de Eli Francisco Apeles Junior" width="400" height="408" loading="lazy" style="width:96px;height:96px;flex:none;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--luz)">
+<div style="min-width:0">
+<p style="font-size:20px;font-weight:700">Eli Francisco Apeles Junior</p>
+<p class="suave" style="font-size:15px">CNPJ 57.080.565/0001-43</p>
+</div>
+</div>
+<div class="contatos">
+<a href="https://wa.me/5511974717097?text=Oi%2C%20Eli!%20Sou%20m%C3%BAsico%20e%20quero%20organizar%3A%20" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/><path fill="#fff" d="M8.4 7.2c.4-.4 1-.3 1.2.2l.9 2.1-.8 1.1c.9 1.8 2.3 3.1 4.1 3.9l.9-1.1 2.1 1c.4.2.4.8.1 1.4-.7 1.1-2 1.5-3.4 1.1-3-.9-5.4-3.3-6.3-6.3-.3-1.3.1-2.5 1.2-3.4z"/></svg>WhatsApp</a>
+<a href="mailto:elijunior.apeles2005@gmail.com"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2 8l4 3v9H3a1 1 0 0 1-1-1z"/><path fill="#34A853" d="M22 8l-4 3v9h3a1 1 0 0 0 1-1z"/><path fill="#EA4335" d="M6 11V6.5l6 4.5 6-4.5V11l-6 4.5z"/><path fill="#C5221F" d="M2 8V6.2C2 4.4 4.1 3.4 5.5 4.5l.5.4V11z"/><path fill="#FBBC04" d="M22 8V6.2c0-1.8-2.1-2.8-3.5-1.7l-.5.4V11z"/></svg>Gmail</a>
+<a href="https://www.linkedin.com/in/develi/" target="_blank" rel="noopener me"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M5 9.5h3V19H5zM6.5 4.8a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9.5h2.9v1.3c.5-.9 1.6-1.5 3-1.5 2.4 0 3.1 1.5 3.1 3.9V19h-3v-5.2c0-1.2-.3-2-1.4-2-1.2 0-1.6.9-1.6 2.1V19h-3z"/></svg>LinkedIn</a>
+</div>
+<p class="suave" style="max-width:60ch;font-size:19px">Sou <mark>desenvolvedor</mark>: entendo como você marca e cobra os seus shows e construo o que <mark>faz você tocar mais e anotar menos</mark>. Trabalho com sistemas de gestão de empresas, integrações e automação, em áreas como faturamento e financeiro. Você fala direto com quem constrói.</p>
+</div>
+</div>
+</section>
+
+<section id="dados" class="faixa">
+<div class="wrap pilha">
+<h2>Onde ficam os seus dados</h2>
+<div class="tres">
+<div><h3>Separados</h3><p>Cada cliente meu tem a própria instalação e o próprio banco. Um não enxerga o outro.</p></div>
+<div><h3>No seu nome</h3><p>A conta do WhatsApp e o banco ficam com você. Eu cuido do sistema, você é o dono.</p></div>
+<div><h3>Acesso que você corta</h3><p>Você pode retirar o meu acesso quando quiser. O prazo para apagar os dados fica por escrito.</p></div>
+</div>
+</div>
+</section>
+
+<section id="perguntas">
+<div class="wrap pilha">
+<h2>Perguntas diretas</h2>
+<div class="duplas">
+<div><h3>Quanto custa?</h3><p>Depende do que você quer organizar. Você recebe valor e prazo por escrito antes de decidir.</p></div>
+<div><h3>Funciona no meu WhatsApp?</h3><p>O texto da proposta você cola em qualquer WhatsApp. Para automatizar mensagens no seu número, em geral precisa do WhatsApp Business. Confiro a sua conta antes de começar.</p></div>
+<div><h3>Serve para quem toca sozinho?</h3><p>Sim. Voz e violão tem proposta do mesmo jeito. A divisão do cachê você usa só quando toca com mais gente.</p></div>
+<div><h3>Isso vale como contrato?</h3><p>A proposta registra o combinado: data, valor, sinal e o que está incluído. Para evento grande, vale um contrato revisado por advogado.</p></div>
+</div>
+</div>
+</section>
+
+<section id="conversa" class="faixa">
+<div class="wrap duas" style="align-items:center">
+<div>
+<h2>O que você quer parar de anotar no improviso?</h2>
+<p class="suave">WhatsApp (11) 97471-7097</p>
+</div>
+<div style="flex:0 1 auto"><a class="botao" href="https://wa.me/5511974717097?text=Oi%2C%20Eli!%20Sou%20m%C3%BAsico%20e%20quero%20organizar%3A%20" target="_blank" rel="noopener">Conversar no WhatsApp</a></div>
+</div>
+</section>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const brl = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const el = (tag, ...filhos) => { const e = document.createElement(tag); e.append(...filhos); return e; };
+
+/* Proposta: tudo em centavos */
+let horas = 1, texto = '';
+const hoje = new Date();
+const sabado = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + 14 + (6 - hoje.getDay()));
+const iso = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+$('data').value = iso(sabado);
+
+const proposta = () => {
+  const f = document.querySelector('input[name=formacao]:checked');
+  const base = Number(f.value) * 100;
+  const itens = [[`${f.dataset.nome}, 2 horas`, base]];
+  if (horas) itens.push([`${horas} ${horas === 1 ? 'hora extra' : 'horas extras'}`, horas * base / 5]);
+  if ($('som').checked) itens.push(['Som próprio', 25000]);
+  if ($('transporte').checked) itens.push(['Transporte', 10000]);
+  const total = itens.reduce((s, i) => s + i[1], 0);
+  const sinal = Math.round(total * 0.3), resto = total - sinal;
+  const data = $('data').value ? $('data').value.split('-').reverse().join('/') : 'a combinar';
+  const hora = $('hora').value || 'a combinar';
+  const local = $('local').value.trim() || 'a combinar';
+
+  $('horas').textContent = horas;
+  $('menos').disabled = horas === 0;
+  $('mais').disabled = horas === 8;
+  $('quando').textContent = `Data: ${data} · Horário: ${hora} · Local: ${local}`;
+  $('itens').replaceChildren(...itens.map(([n, v]) => { const li = el('li', el('span', n), el('span', brl(v))); li.className = 'linha'; return li; }));
+  $('total').textContent = brl(total);
+  $('sinal').textContent = brl(sinal);
+  $('resto').textContent = brl(resto);
+  texto = [
+    '*Proposta de show*',
+    `Data: ${data}`, `Horário: ${hora}`, `Local: ${local}`, '',
+    ...itens.map(([n, v]) => `• ${n}: ${brl(v)}`), '',
+    `*Total: ${brl(total)}*`,
+    `Sinal (30%): ${brl(sinal)}`,
+    `Falta pagar no dia: ${brl(resto)}`, '',
+    '_Valores de exemplo._'
+  ].join('\n');
+  $('copiado').textContent = '';
+  if (!$('texto').hidden) $('texto').value = texto;
+};
+
+$('fProp').addEventListener('input', proposta);
+$('fProp').addEventListener('change', proposta);
+$('fProp').addEventListener('submit', e => e.preventDefault());
+$('menos').onclick = () => { horas = Math.max(0, horas - 1); proposta(); };
+$('mais').onclick = () => { horas = Math.min(8, horas + 1); proposta(); };
+$('copiar').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(texto);
+    $('copiado').textContent = 'Proposta copiada. É só colar no WhatsApp.';
+  } catch {
+    $('texto').hidden = false; $('texto').value = texto; $('texto').select();
+    $('copiado').textContent = 'Não deu para copiar sozinho. Selecione o texto abaixo e copie.';
+  }
+};
+
+/* Divisão do cachê */
+const centavos = id => {
+  let t = $(id).value.replace(/[^\d.,-]/g, '');
+  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  const v = Number(t);
+  return Number.isFinite(v) && v > 0 ? Math.round(v * 100) : 0;
+};
+const divide = () => {
+  const n = Math.min(30, Math.max(1, Math.floor(Number($('musicos').value) || 1)));
+  const sobra = centavos('cache') - centavos('gastos');
+  $('sobra').textContent = brl(Math.max(0, sobra));
+  if (sobra <= 0) {
+    $('cada').textContent = sobra < 0 ? `Faltam ${brl(-sobra)} para cobrir os gastos` : 'Nada para dividir';
+    $('partes').replaceChildren();
+    return;
+  }
+  const base = Math.floor(sobra / n), resto = sobra % n;
+  const quem = (q, v) => `${q} ${q === 1 ? 'recebe' : 'recebem'} ${brl(v)}`;
+  $('cada').textContent = resto ? `${quem(resto, base + 1)} e ${quem(n - resto, base)}` : n === 1 ? `${brl(base)} para você` : `${brl(base)} cada`;
+  $('partes').replaceChildren(...Array.from({ length: n }, (_, i) => el('li', `Músico ${i + 1}`, el('b', brl(base + (i < resto ? 1 : 0))))));
+};
+['cache', 'gastos', 'musicos'].forEach(id => $(id).addEventListener('input', divide));
+
+proposta(); divide();
+})();
+</script>
+</body>
+</html>
