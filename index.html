@@ -19,6 +19,10 @@
 <style>
 :root{--vinho:#250914;--vinho2:#35101E;--borda:#6B3342;--luz:#FFC45C;--creme:#FBEFE2;--suave:#D9B9B2;--papel:#FBF1DF;--tinta:#2E0C18}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+#fProp.couvert .opcao small{display:none}
+#camposCouvert{flex:1 1 100%}
+#aviso:empty,#avisoDivide:empty{min-height:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--vinho);color:var(--creme);font:400 17px/1.6 'Karla',system-ui,sans-serif}
@@ -67,7 +71,7 @@ input{width:100%;min-width:0;min-height:48px;padding:8px 12px;border:1px solid #
 .extras{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
 .passo{display:flex;align-items:center;gap:4px}
 .passo button{width:52px;height:48px;border:1px solid #9A6170;border-radius:6px;background:transparent;color:var(--creme);font:700 22px 'Karla',sans-serif;cursor:pointer}
-.passo button:disabled{opacity:.4;cursor:default}
+.passo button[aria-disabled=true]{opacity:.4;cursor:default}
 .passo output{min-width:40px;text-align:center;font-size:20px}
 
 .ingresso{background:var(--papel);color:var(--tinta);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 60px -30px rgba(255,170,80,.45);overflow-wrap:anywhere}
@@ -138,6 +142,16 @@ input{width:100%;min-width:0;min-height:48px;padding:8px 12px;border:1px solid #
 <div class="duas">
 <form id="fProp" autocomplete="off">
 <fieldset>
+<legend>Pagamento</legend>
+<label class="opcao"><input type="radio" name="pagamento" value="fixo" checked><span>Cachê fixo</span></label>
+<label class="opcao"><input type="radio" name="pagamento" value="couvert"><span>Couvert</span></label>
+</fieldset>
+<div id="camposCouvert" class="campos" hidden>
+<label>Valor por pessoa (R$)<input id="couvert" inputmode="decimal" value="15"></label>
+<label>Público esperado<input id="publico" inputmode="numeric" value="80"></label>
+<label>% do músico<input id="parte" inputmode="decimal" value="80"></label>
+</div>
+<fieldset>
 <legend>Formação (2 horas)</legend>
 <label class="opcao"><input type="radio" name="formacao" value="500" data-nome="Voz e violão"><span>Voz e violão<small>R$ 500</small></span></label>
 <label class="opcao"><input type="radio" name="formacao" value="800" data-nome="Dupla" checked><span>Dupla<small>R$ 800</small></span></label>
@@ -151,11 +165,13 @@ input{width:100%;min-width:0;min-height:48px;padding:8px 12px;border:1px solid #
 <button type="button" id="mais" aria-label="Somar uma hora extra">+</button>
 </span>
 </div>
-<label class="marcar"><input type="checkbox" id="som" checked> Som próprio (R$ 250)</label>
-<label class="marcar"><input type="checkbox" id="transporte"> Transporte (R$ 100)</label>
+<label class="marcar fixo"><input type="checkbox" id="som" checked> Som próprio (R$ 250)</label>
+<label class="marcar fixo"><input type="checkbox" id="transporte"> Transporte (R$ 100)</label>
 <label style="flex:1 1 150px">Data<input type="date" id="data"></label>
 <label style="flex:1 1 110px">Horário<input type="time" id="hora" value="20:00"></label>
 <label style="flex:1 1 100%">Local<input type="text" id="local" value="Bar Exemplo, Centro" maxlength="80"></label>
+<label class="fixo" style="flex:1 1 100%">Sinal até<input type="date" id="sinalAte"></label>
+<p class="status" id="aviso" role="status" style="flex:1 1 100%"></p>
 </form>
 
 <div class="coluna">
@@ -163,9 +179,11 @@ input{width:100%;min-width:0;min-height:48px;padding:8px 12px;border:1px solid #
 <h3>Proposta de show</h3>
 <p class="quando" id="quando"></p>
 <ul id="itens"></ul>
-<p class="linha total"><span>Total</span><b id="total"></b></p>
-<p class="linha"><span>Sinal (30%)</span><b id="sinal"></b></p>
-<p class="linha"><span>Falta pagar no dia</span><b id="resto"></b></p>
+<p class="linha total"><span id="rotuloTotal">Total</span><b id="total"></b></p>
+<p class="linha fixo"><span>Sinal (30%)</span><b id="sinal"></b></p>
+<p class="linha fixo"><span>Sinal até</span><b id="ate"></b></p>
+<p class="linha fixo"><span>Falta pagar no dia</span><b id="resto"></b></p>
+<p class="nota" id="estimativa" hidden><strong>É uma estimativa:</strong> o valor depende do público do dia.</p>
 <p class="nota">Valores de exemplo.</p>
 </div>
 <button type="button" class="botao" id="copiar">Copiar proposta</button>
@@ -187,6 +205,7 @@ input{width:100%;min-width:0;min-height:48px;padding:8px 12px;border:1px solid #
 <label>Cachê (R$)<input id="cache" inputmode="decimal" autocomplete="off" value="1200"></label>
 <label>Gastos (R$)<input id="gastos" inputmode="decimal" autocomplete="off" value="150"></label>
 <label>Músicos<input id="musicos" type="number" inputmode="numeric" min="1" max="30" step="1" value="3"></label>
+<p class="status" id="avisoDivide" role="status" style="flex:1 1 100%"></p>
 </div>
 <div class="ingresso" aria-live="polite">
 <p class="linha"><span>Sobra para dividir</span><b id="sobra"></b></p>
@@ -287,43 +306,88 @@ const $ = id => document.getElementById(id);
 const brl = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const el = (tag, ...filhos) => { const e = document.createElement(tag); e.append(...filhos); return e; };
 
+/* Número digitado em pt-BR; NaN se vazio ou inválido */
+const numero = id => {
+  let t = $(id).value.replace(/R\$|\s/g, '');
+  if (!/^-?[\d.,]+$/.test(t)) return NaN;
+  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
+  return Number(t);
+};
+
 /* Proposta: tudo em centavos */
 let horas = 1, texto = '';
+const iso = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
+const br = d => d ? d.split('-').reverse().join('/') : 'a combinar';
 const hoje = new Date();
 const sabado = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + 14 + (6 - hoje.getDay()));
-const iso = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
 $('data').value = iso(sabado);
+$('sinalAte').value = iso(new Date(sabado.getFullYear(), sabado.getMonth(), sabado.getDate() - 7));
 
 const proposta = () => {
   const f = document.querySelector('input[name=formacao]:checked');
+  const couvert = document.querySelector('input[name=pagamento]:checked').value === 'couvert';
   const base = Number(f.value) * 100;
   const itens = [[`${f.dataset.nome}, 2 horas`, base]];
   if (horas) itens.push([`${horas} ${horas === 1 ? 'hora extra' : 'horas extras'}`, horas * base / 5]);
-  if ($('som').checked) itens.push(['Som próprio', 25000]);
-  if ($('transporte').checked) itens.push(['Transporte', 10000]);
-  const total = itens.reduce((s, i) => s + i[1], 0);
-  const sinal = Math.round(total * 0.3), resto = total - sinal;
-  const data = $('data').value ? $('data').value.split('-').reverse().join('/') : 'a combinar';
-  const hora = $('hora').value || 'a combinar';
-  const local = $('local').value.trim() || 'a combinar';
+  if (!couvert && $('som').checked) itens.push(['Som próprio', 25000]);
+  if (!couvert && $('transporte').checked) itens.push(['Transporte', 10000]);
 
+  const dia = $('data').value, ate = $('sinalAte').value, inicio = $('hora').value;
+  const local = $('local').value.trim() || 'a combinar';
+  let termina = 'a combinar';
+  if (inicio) {
+    const [h, m] = inicio.split(':').map(Number);
+    termina = `${String((h + 2 + horas) % 24).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+  }
+
+  const avisos = [];
+  if (dia && dia < iso(new Date())) avisos.push('A data do show já passou.');
+  if (!couvert && ate && ate < iso(new Date())) avisos.push('A data do sinal já passou.');
+  if (!couvert && ate && dia && ate > dia) avisos.push('O sinal está marcado para depois do show.');
+
+  let total, valido = true;
+  if (couvert) {
+    const v = numero('couvert'), p = numero('publico'), pc = numero('parte');
+    valido = v >= 0 && Number.isInteger(p) && p >= 0 && pc >= 0 && pc <= 100;
+    if (!valido) avisos.push('Couvert: preencha o valor, o público em número inteiro e a parte de 0 a 100%, sem negativos.');
+    total = valido ? Math.round(Math.round(v * 100) * p * pc / 100) : 0;
+  } else total = itens.reduce((s, i) => s + i[1], 0);
+  const sinal = Math.round(total * 0.3), resto = total - sinal;
+
+  $('fProp').classList.toggle('couvert', couvert);
+  $('camposCouvert').hidden = !couvert;
+  document.querySelectorAll('.fixo').forEach(e => e.hidden = couvert);
+  $('estimativa').hidden = !couvert;
+  $('rotuloExtra').textContent = couvert ? 'Hora extra' : 'Hora extra (+20% cada)';
+  $('rotuloTotal').textContent = couvert ? 'Estimativa' : 'Total';
   $('horas').textContent = horas;
-  $('menos').disabled = horas === 0;
-  $('mais').disabled = horas === 8;
-  $('quando').textContent = `Data: ${data} · Horário: ${hora} · Local: ${local}`;
-  $('itens').replaceChildren(...itens.map(([n, v]) => { const li = el('li', el('span', n), el('span', brl(v))); li.className = 'linha'; return li; }));
-  $('total').textContent = brl(total);
+  $('menos').setAttribute('aria-disabled', horas === 0);
+  $('mais').setAttribute('aria-disabled', horas === 8);
+  if ($('aviso').textContent !== avisos.join(' ')) $('aviso').textContent = avisos.join(' ');
+  $('quando').textContent = `Data: ${br(dia)} · Início: ${inicio || 'a combinar'} · Termina: ${termina} · Local: ${local}`;
+  $('itens').replaceChildren(...itens.map(([n, v]) => { const li = el('li', el('span', n)); if (!couvert) li.append(el('span', brl(v))); li.className = 'linha'; return li; }));
+  if (couvert && valido) $('itens').append(el('li', `Couvert de ${brl(Math.round(numero('couvert') * 100))} × ${numero('publico')} pessoas × ${numero('parte').toLocaleString('pt-BR')}%`));
+  $('total').textContent = valido ? brl(total) : '—';
   $('sinal').textContent = brl(sinal);
+  $('ate').textContent = br(ate);
   $('resto').textContent = brl(resto);
-  texto = [
-    '*Proposta de show*',
-    `Data: ${data}`, `Horário: ${hora}`, `Local: ${local}`, '',
+
+  const valores = couvert ? [
+    ...itens.map(([n]) => `• ${n}`),
+    `• Couvert: ${brl(Math.round(numero('couvert') * 100))} por pessoa`,
+    `• Público esperado: ${numero('publico')} pessoas`,
+    `• Parte do músico: ${numero('parte').toLocaleString('pt-BR')}%`, '',
+    `*Estimativa para o músico: ${brl(total)}*`,
+    'É uma estimativa: o valor depende do público do dia.'
+  ] : [
     ...itens.map(([n, v]) => `• ${n}: ${brl(v)}`), '',
     `*Total: ${brl(total)}*`,
     `Sinal (30%): ${brl(sinal)}`,
-    `Falta pagar no dia: ${brl(resto)}`, '',
-    '_Valores de exemplo._'
-  ].join('\n');
+    `Sinal até: ${br(ate)}`,
+    `Falta pagar no dia: ${brl(resto)}`
+  ];
+  texto = valido ? ['*Proposta de show*', `Data: ${br(dia)}`, `Início: ${inicio || 'a combinar'}`, `Termina: ${termina}`, `Local: ${local}`, '', ...valores, '', '_Valores de exemplo._'].join('\n') : '';
   $('copiado').textContent = '';
   if (!$('texto').hidden) $('texto').value = texto;
 };
@@ -333,7 +397,9 @@ $('fProp').addEventListener('change', proposta);
 $('fProp').addEventListener('submit', e => e.preventDefault());
 $('menos').onclick = () => { horas = Math.max(0, horas - 1); proposta(); };
 $('mais').onclick = () => { horas = Math.min(8, horas + 1); proposta(); };
+
 $('copiar').onclick = async () => {
+  if (!texto) { $('copiado').textContent = 'Corrija os campos do couvert antes de copiar.'; return; }
   try {
     await navigator.clipboard.writeText(texto);
     $('copiado').textContent = 'Proposta copiada. É só colar no WhatsApp.';
@@ -344,16 +410,17 @@ $('copiar').onclick = async () => {
 };
 
 /* Divisão do cachê */
-const centavos = id => {
-  let t = $(id).value.replace(/[^\d.,-]/g, '');
-  if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
-  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
-  const v = Number(t);
-  return Number.isFinite(v) && v > 0 ? Math.round(v * 100) : 0;
-};
 const divide = () => {
-  const n = Math.min(30, Math.max(1, Math.floor(Number($('musicos').value) || 1)));
-  const sobra = centavos('cache') - centavos('gastos');
+  const cache = numero('cache'), gastos = $('gastos').value.trim() ? numero('gastos') : 0, n = Number($('musicos').value);
+  const aviso = !(cache >= 0 && gastos >= 0) ? 'Preencha o cachê e os gastos com valores a partir de zero.'
+    : !(Number.isInteger(n) && n >= 1 && n <= 30) ? 'Informe de 1 a 30 músicos.' : '';
+  if ($('avisoDivide').textContent !== aviso) $('avisoDivide').textContent = aviso;
+  if (aviso) {
+    $('sobra').textContent = $('cada').textContent = '—';
+    $('partes').replaceChildren();
+    return;
+  }
+  const sobra = Math.round(cache * 100) - Math.round(gastos * 100);
   $('sobra').textContent = brl(Math.max(0, sobra));
   if (sobra <= 0) {
     $('cada').textContent = sobra < 0 ? `Faltam ${brl(-sobra)} para cobrir os gastos` : 'Nada para dividir';
